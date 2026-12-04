@@ -1,0 +1,22 @@
+#include <stdlib.h>
+
+double* convertTemperature(double celsius, int* returnSize) {
+
+    // Create an array to store both temperatures
+    double* result = (double*)malloc(2 * sizeof(double));
+
+    // Convert Celsius into Kelvin
+    double kelvin = celsius + 273.15;
+
+    // Convert Celsius into Fahrenheit
+    double fahrenheit = (celsius * 1.8) + 32;
+
+    // Store both answers in the array
+    result[0] = kelvin;
+    result[1] = fahrenheit;
+
+    // We are returning two values
+    *returnSize = 2;
+
+    return result;
+}
