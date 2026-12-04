@@ -1,0 +1,30 @@
+
+#include <stdlib.h>
+
+int* smallerNumbersThanCurrent(int* nums, int numsSize,
+                               int* returnSize) {
+
+    // Create an array to store the answers
+    int* result = (int*)malloc(numsSize * sizeof(int));
+
+    // Check each number
+    for (int i = 0; i < numsSize; i++) {
+
+        int count = 0;
+
+        // Compare it with all other numbers
+        for (int j = 0; j < numsSize; j++) {
+
+            if (nums[j] < nums[i]) {
+                count++;
+            }
+        }
+
+        // Store the count
+        result[i] = count;
+    }
+
+    *returnSize = numsSize;
+
+    return result;
+}
