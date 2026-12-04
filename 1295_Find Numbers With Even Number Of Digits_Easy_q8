@@ -1,0 +1,24 @@
+int findNumbers(int* nums, int numsSize) {
+
+    int count = 0;
+
+    // Check each number in the array
+    for (int i = 0; i < numsSize; i++) {
+
+        int number = nums[i];
+        int digits = 0;
+
+        // Count the digits
+        while (number > 0) {
+            digits++;
+            number = number / 10;
+        }
+
+        // Check if the number of digits is even
+        if (digits % 2 == 0) {
+            count++;
+        }
+    }
+
+    return count;
+}
