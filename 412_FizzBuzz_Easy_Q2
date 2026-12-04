@@ -1,0 +1,40 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+char** fizzBuzz(int n, int* returnSize) {
+
+    // Create an array to store the answers
+    char** result = (char**)malloc(n * sizeof(char*));
+
+    // Check every number from 1 to n
+    for (int i = 1; i <= n; i++) {
+
+        result[i - 1] = (char*)malloc(9 * sizeof(char));
+
+        // Divisible by both 3 and 5
+        if (i % 3 == 0 && i % 5 == 0) {
+            strcpy(result[i - 1], "FizzBuzz");
+        }
+
+        // Divisible by 3
+        else if (i % 3 == 0) {
+            strcpy(result[i - 1], "Fizz");
+        }
+
+        // Divisible by 5
+        else if (i % 5 == 0) {
+            strcpy(result[i - 1], "Buzz");
+        }
+
+        // Otherwise, store the number as a string
+        else {
+            sprintf(result[i - 1], "%d", i);
+        }
+    }
+
+    // Total number of answers
+    *returnSize = n;
+
+    return result;
+}
